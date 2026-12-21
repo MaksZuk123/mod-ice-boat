@@ -1,0 +1,31 @@
+
+name: Build Minecraft Mod
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pobierz pliki
+        uses: actions/checkout@v4
+
+      - name: Ustaw Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Buduj moda
+        run: |
+          chmod +x gradlew
+          ./gradlew build
+
+      - name: Zapisz plik JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: iceboatbot-jar
+          path: build/libs/*.jar
