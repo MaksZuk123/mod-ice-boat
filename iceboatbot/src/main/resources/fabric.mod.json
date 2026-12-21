@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "iceboatbot",
+  "version": "${version}",
+  "name": "Ice Boat Bot",
+  "description": "Autopilot dla lodki na lodzie. Klawisz Y otwiera panel Start/Stop.",
+  "authors": ["you"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.iceboatbot.IceBoatBotClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
